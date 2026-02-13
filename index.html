@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My Bear Journal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Caveat:wght@400;600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<!-- ═══ COVER PICKER MODAL ═══ -->
+<div class="cover-modal-overlay" id="coverModal">
+<div class="cover-modal">
+<div class="cover-modal-header">
+<h2>🎨 Choose Your Journal Cover</h2>
+<button class="btn-modal-close" onclick="closeCoverModal()">✕</button>
+</div>
+<p class="cover-modal-sub">Pick a texture that matches your mood — it changes the whole vibe of your journal.</p>
+<div class="cover-section-title">🌸 Soft & Floral</div>
+<div class="cover-grid" id="coverGridSoft"></div>
+<div class="cover-section-title">🍃 Nature & Texture</div>
+<div class="cover-grid" id="coverGridNature"></div>
+<div class="cover-section-title">🌙 Dark & Moody</div>
+<div class="cover-grid" id="coverGridDark"></div>
+</div>
+</div>
+<!-- ═══ NOTEBOOK ═══ -->
+<div class="notebook-shell">
+<!-- HEADER -->
+<header class="notebook-header">
+<div class="header-top">
+<div class="header-left">
+<div class="bear-icon">🐻</div>
+<div>
+<h1 class="header-title">My <em>Bear</em> Journal</h1>
+</div>
+</div>
+<div class="header-right">
+<div class="header-date" id="headerDate"></div>
+<button class="btn-cover-pick" onclick="openCoverModal()">🎨 Cover</button>
+</div>
+</div>
+</header>
+<!-- BODY -->
+<div class="notebook-body">
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div class="sidebar-greeting">
+<div class="sidebar-avatar">🐻</div>
+<h3>Hello, Friend!</h3>
+<p>How are you today?</p>
+</div>
+<nav class="sidebar-nav">
+<button class="nav-btn active" data-view="today" onclick="switchView('today')">
+<span class="nav-icon">📝</span><span class="nav-label">Today's Entry</span>
+</button>
+<button class="nav-btn" data-view="entries" onclick="switchView('entries')">
+<span class="nav-icon">📖</span><span class="nav-label">My Entries</span>
+</button>
+<button class="nav-btn" data-view="favorites" onclick="switchView('favorites')">
+<span class="nav-icon">⭐</span><span class="nav-label">Favorites</span>
+</button>
+</nav>
+<!-- BEAR MOOD TRACKER -->
+<div class="mood-section">
+<h4>🐻 Today's Mood</h4>
+<div class="mood-grid" id="moodGrid">
+<!-- Bears filled by JS -->
+</div>
+</div>
+<!-- DECORATIVE STAMPS -->
+<div class="stamp-decoration">
+<div class="stamp-deco-item">
+<div class="stamp-deco-inner"><span class="stamp-emoji">🌸</span></div>
+<div class="stamp-deco-footer">Cherry Blossom</div>
+</div>
+<div class="stamp-deco-item">
+<div class="stamp-deco-inner"><span class="stamp-emoji">🦋</span></div>
+<div class="stamp-deco-footer">Butterfly</div>
+</div>
+<div class="stamp-deco-item">
+<div class="stamp-deco-inner"><span class="stamp-emoji">🍄</span></div>
+<div class="stamp-deco-footer">Mushroom</div>
+</div>
+</div>
+</aside>
+<!-- MAIN -->
+<main class="main-content">
+<!-- ── TODAY ── -->
+<div class="view active" id="view-today">
+<div class="card card--rose-top">
+<div class="card-stamp"><span class="cs-emoji">🌷</span><span class="cs-val">01</span></div>
+<div class="card-header">
+<div class="card-title">📝 Today's Entry <span class="stamp-badge stamp-badge--rose">New</span></div>
+</div>
+<div class="card-body">
+<div class="entry-form">
+<div class="form-row">
+<div class="form-group">
+<label>Title</label>
+<input type="text" id="entryTitle" placeholder="What happened today?" />
+</div>
+<div class="form-group" style="max-width:170px;">
+<label>Date</label>
+<input type="date" id="entryDate" />
+</div>
+</div>
+<div class="form-group">
+<label>Dear Journal…</label>
+<textarea class="textarea-lined" id="entryBody" placeholder="Write your thoughts here… let it flow ✨"></textarea>
+</div>
+<button class="btn-save" onclick="saveEntry()">💾 Save Entry</button>
+</div>
+</div>
+</div>
+<div class="two-col">
+<!-- GOALS -->
+<div class="card card--vine">
+<div class="card-stamp"><span class="cs-emoji">🌿</span><span class="cs-val">02</span></div>
+<div class="card-header">
+<div class="card-title">🌿 Goals & Reminders <span class="stamp-badge stamp-badge--sage">Today</span></div>
+</div>
+<div class="card-body">
+<div class="goal-input-row">
+<input type="text" id="goalInput" placeholder="Add a goal…" onkeydown="if(event.key==='Enter') addGoal()" />
+<button class="btn-add" onclick="addGoal()">+</button>
+</div>
+<ul class="goal-list" id="goalList"></ul>
+<div class="quote-sticky">
+<p id="quoteText">"Every day is a new page in your story."</p>
+</div>
+</div>
+</div>
+<!-- THOUGHTS -->
+<div class="card card--sky-top">
+<div class="card-stamp"><span class="cs-emoji">🦋</span><span class="cs-val">03</span></div>
+<div class="card-header">
+<div class="card-title">🦋 Thoughts & Doodles <span class="stamp-badge stamp-badge--sky">Free</span></div>
+</div>
+<div class="card-body">
+<!-- tab switcher -->
+<div class="thoughts-tabs">
+<button class="thoughts-tab active" onclick="switchThoughtsTab('write')">✏️ Write</button>
+<button class="thoughts-tab"        onclick="switchThoughtsTab('draw')">🎨 Draw</button>
+</div>
+<!-- WRITE panel -->
+<div class="thoughts-panel active" id="panel-write">
+<textarea class="thoughts-area" id="thoughtsArea" placeholder="Jot anything here… dreams, random ideas…"></textarea>
+</div>
+<!-- DRAW panel -->
+<div class="thoughts-panel" id="panel-draw">
+<div class="draw-toolbar">
+<!-- mode -->
+<div class="draw-tool-group">
+<span class="draw-tool-label">Tool</span>
+<button class="draw-mode-btn active" id="btnPen"    onclick="setDrawMode('pen')">✏️</button>
+<button class="draw-mode-btn"        id="btnEraser" onclick="setDrawMode('eraser')">⬜</button>
+</div>
+<!-- size -->
+<div class="draw-tool-group">
+<span class="draw-tool-label">Size</span>
+<button class="draw-size-btn active" data-size="2"  onclick="setDrawSize(2,this)">S</button>
+<button class="draw-size-btn"        data-size="5"  onclick="setDrawSize(5,this)">M</button>
+<button class="draw-size-btn"        data-size="10" onclick="setDrawSize(10,this)">L</button>
+<button class="draw-size-btn"        data-size="20" onclick="setDrawSize(20,this)">XL</button>
+</div>
+<!-- colours -->
+<div class="draw-tool-group" id="colorGroup">
+<span class="draw-tool-label">Color</span>
+</div>
+<!-- clear -->
+<div class="draw-tool-group" style="border-right:none;margin-left:auto;padding-right:0;">
+<button class="draw-clear-btn" onclick="clearCanvas()" title="Clear drawing">🗑</button>
+</div>
+</div>
+<div class="draw-canvas-wrap">
+<canvas id="drawCanvas"></canvas>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ── MY ENTRIES ── -->
+<div class="view" id="view-entries">
+<div class="card">
+<div class="card-header">
+<div class="card-title">📖 My Entries</div>
+</div>
+<div class="card-body">
+<!-- Decorative stamp row -->
+<div class="stamp-row" id="stampRow"></div>
+<div id="entriesContainer"></div>
+</div>
+</div>
+</div>
+<!-- ── DETAIL ── -->
+<div class="view" id="view-detail">
+<div class="card">
+<div class="card-header" style="border-bottom:none;">
+<div class="detail-top" style="width:100%;margin:0;">
+<div>
+<h2 id="detailTitle">—</h2>
+<div class="detail-meta" id="detailMeta">—</div>
+</div>
+<div class="detail-btns">
+<button class="btn-back" onclick="switchView('entries')">← Back</button>
+<button class="btn-delete" onclick="deleteCurrentEntry()">🗑 Delete</button>
+</div>
+</div>
+</div>
+<div class="card-body" style="border-top:1px dashed var(--cream-dark); padding-top:16px;">
+<div class="detail-section">
+<h4>📝 Journal Entry</h4>
+<div class="detail-text" id="detailBody">—</div>
+</div>
+<div class="detail-section">
+<h4>🐻 Mood</h4>
+<p id="detailMood" style="font-size:26px;">—</p>
+</div>
+<div class="detail-section" id="detailGoalsSection">
+<h4>🌿 Goals</h4>
+<ul class="detail-goals" id="detailGoals"></ul>
+</div>
+<div class="detail-section" id="detailThoughtsSection">
+<h4>🦋 Thoughts & Doodles</h4>
+<div class="detail-text" id="detailThoughts">—</div>
+<img class="detail-drawing-img" id="detailDrawingImg" src="" alt="Drawing" style="display:none; margin-top:10px;" />
+</div>
+</div>
+</div>
+</div>
+<!-- ── FAVORITES ── -->
+<div class="view" id="view-favorites">
+<div class="card">
+<div class="card-header">
+<div class="card-title">⭐ Favorites</div>
+</div>
+<div class="card-body">
+<div id="favoritesContainer"></div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<!-- CONFIRM DELETE MODAL -->
+<div class="confirm-overlay" id="confirmOverlay">
+<div class="confirm-box">
+<div class="confirm-icon">🗑️</div>
+<h3>Delete this entry?</h3>
+<p id="confirmEntryTitle" style="font-style:italic; color:var(--ink); font-weight:600; margin-bottom:4px;">— </p>
+<p>This can't be undone. The entry will be gone forever.</p>
+<div class="confirm-actions">
+<button class="btn-confirm-cancel" onclick="closeConfirm()">Cancel</button>
+<button class="btn-confirm-yes"    onclick="confirmDelete()">Yes, delete</button>
+</div>
+</div>
+</div>
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+<!-- ═══ JAVASCRIPT ═══ -->
+<script src="script.js"></script>
+</body>
+</html>
